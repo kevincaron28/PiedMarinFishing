@@ -1,3 +1,7 @@
+# Le robot d'AdSense doit pouvoir lire toutes les pages pour juger le contenu.
+User-agent: Mediapartners-Google
+Allow: /
+
 User-agent: *
 Allow: /
 

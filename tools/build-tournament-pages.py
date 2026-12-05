@@ -378,7 +378,7 @@ FOOTER = """
   <div class="container">
     <div class="footer-bottom">
       <span data-i18n="footer.copyright">© <span data-year></span> Pied Marin Fishing</span>
-      <span class="footer-legal"><a href="privacy.html" data-i18n="footer.privacy">Confidentialité</a></span>
+      <span class="footer-legal"><a href="histoire.html" data-i18n="footer.about">À propos</a> · <a href="conseils.html" data-i18n="footer.tips">Conseils de pêche</a> · <a href="contact.html" data-i18n="footer.contact">Contact</a> · <a href="privacy.html" data-i18n="footer.privacy">Confidentialité</a></span>
       <span><a href="index.html" data-i18n="footer.backHome">Retour à l'accueil</a></span>
     </div>
   </div>
@@ -550,6 +550,40 @@ def visible_words(html):
     for ent, ch in (("&amp;", "&"), ("&lt;", "<"), ("&gt;", ">"), ("&quot;", '"'), ("&nbsp;", " ")):
         text = text.replace(ent, ch)
     return len(re.findall(r"[\w’'-]+", text, re.U))
+
+
+# ------------------------------------------- annonces et indexation (généré)
+#
+# Deuxième volet du même refus AdSense (« contenu à faible valeur »), pour
+# TOUTES les pages générées, pas seulement les tournois :
+#
+#   - sous NOINDEX_WORDS mots visibles, la fiche porte noindex (l'adresse
+#     reste, les liens y mènent, le sitemap l'écarte);
+#   - sous AD_WORDS mots visibles, la fiche porte <meta name="pmf-ads"
+#     content="off"> : consent.js n'y charge aucune annonce, même si elle
+#     reste indexée. Une page noindex n'en reçoit jamais non plus.
+#
+# Les seuils sont du texte VISIBLE par un lecteur (menu, fil d'Ariane, pied de
+# page et scripts exclus). Relancer le générateur après toute modification.
+NOINDEX_WORDS = 250
+AD_WORDS = 400
+ROBOTS_NOINDEX = '<meta name="robots" content="noindex, follow">'
+ADS_OFF = '<meta name="pmf-ads" content="off">'
+
+
+def finish(html, noindex_below=NOINDEX_WORDS):
+    """Ajoute noindex et/ou « pas d'annonces » à une page rendue, selon sa longueur."""
+    n = visible_words(html)
+    tags = []
+    if noindex_below and n < noindex_below and ROBOTS_NOINDEX not in html:
+        tags.append(ROBOTS_NOINDEX)
+    if n < AD_WORDS and ADS_OFF not in html:
+        tags.append(ADS_OFF)
+    if not tags:
+        return html
+    marker = '<meta charset="UTF-8">'
+    assert marker in html
+    return html.replace(marker, marker + "\n" + "\n".join(tags), 1)
 
 
 def end_of_period(value):
@@ -869,8 +903,9 @@ if __name__ == "__main__":
     for i, ev in enumerate(ordered):
         name = "%s.html" % ev["id"]
         with io.open(os.path.join(OUT_DIR, name), "w", encoding="utf-8") as fh:
-            fh.write(render(ev, by_id, stops_of, history, ui, kept, attending,
-                            *neighbours(i), policy=policies[ev["id"]]))
+            fh.write(finish(render(ev, by_id, stops_of, history, ui, kept, attending,
+                                   *neighbours(i), policy=policies[ev["id"]]),
+                            noindex_below=0))
         written.add(name)
     # Un tournoi retiré du répertoire ne doit pas laisser sa fiche en ligne.
     for stale in sorted(existing - written):

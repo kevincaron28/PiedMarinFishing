@@ -24,6 +24,8 @@ page. Live at [piedmarinfishing.com](https://piedmarinfishing.com).
 | `merch.html` | Shop — under construction |
 | `social.html` | Social media links |
 | `privacy.html` | Privacy and cookies — Google AdSense, the consent choice, Law 25. Linked from every footer |
+| `contact.html` | How to reach the team (one email address, no form). No ads |
+| `conseils.html`, `conseil-*.html` | *Conseils de pêche*: a hub and four original articles (releasing fish, reading the Québec rules, walleye, small-boat safety). The only hand-written pages that carry ads |
 | `404.html` | Not-found page, served by GitHub Pages at any depth |
 | `tournois/*.html` | One generated page per documented tournament |
 | `pecheurs/*.html` | One generated profile per angler — its own URL, so it can be pasted into a pro-staff application |
@@ -114,7 +116,7 @@ To add a language, add a third block to `data/i18n.json`, add its code to
 | `moon.js` | the solunar calendar, and the line between what is computed and what is not |
 | `moon-calendar.js` | renders one lunar month at a time, with the arrows |
 | `analytics.js` | GoatCounter beacon — inert until a site code is filled in |
-| `consent.js` | cookie banner (FR/EN, self-contained). Loads the AdSense loader only after a choice: personalised on Accept, non-personalised on Decline. No ad units in the markup — Auto ads are switched on in AdSense. Not on `404.html` or `merch.html` |
+| `consent.js` | cookie banner (FR/EN, self-contained). Loads the AdSense loader only after a choice: personalised on Accept, non-personalised on Decline. No ad units in the markup — Auto ads are switched on in AdSense. Not on `404.html` or `merch.html`, and not on any page that is `noindex` or carries `<meta name="pmf-ads" content="off">` (lists, galleries, contact, privacy, and every generated page under `AD_WORDS` = 400 visible words; `finish()` in `tools/build-tournament-pages.py` writes the markers, `NOINDEX_WORDS` = 250 sets the noindex cut) |
 
 Load order matters: `util.js` → `i18n.js` → renderer. `team.html` also loads
 `history.js`, because the record strip on each card is computed from the

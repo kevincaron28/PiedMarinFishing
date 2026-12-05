@@ -720,9 +720,9 @@ def main():
         prev = link(ordered[i - 1]) if i else None
         nxt = link(ordered[i + 1]) if i + 1 < len(ordered) else None
         with io.open(os.path.join(OUT_DIR, "%s.html" % sp["id"]), "w", encoding="utf-8") as fh:
-            fh.write(render(sp, ui, sources, regs.get("rules") or [],
-                            regs.get("zones") or [], regs, catches, cp_index, members,
-                            prev, nxt))
+            fh.write(pages.finish(render(sp, ui, sources, regs.get("rules") or [],
+                                         regs.get("zones") or [], regs, catches, cp_index,
+                                         members, prev, nxt)))
         print("  especes/%-22s %d repère(s), %d bloc(s), %d affirmation(s)"
               % (sp["id"] + ".html", len(marks_of(sp)), len(blocks_of(sp)),
                  len([c for c in (sp.get("claims") or []) if claim_ok(c, sources)])))
