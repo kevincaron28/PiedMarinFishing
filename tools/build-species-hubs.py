@@ -264,7 +264,7 @@ if __name__ == "__main__":
         # et le générateur des fiches écraserait la page sans rien dire.
         assert name[:-5] not in tournament_ids, "collision d'identifiant : %s" % name
         with io.open(os.path.join(OUT_DIR, name), "w", encoding="utf-8") as fh:
-            fh.write(render(word, label, sheets, mine, kept_ids, ui, sp_pages, len(events)))
+            fh.write(pages.finish(render(word, label, sheets, mine, kept_ids, ui, sp_pages, len(events))))
         written.append((word, len(mine), name))
 
     # Sans lien entrant, ces pages n'existent que pour qui connaît leur adresse.

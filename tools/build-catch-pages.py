@@ -426,7 +426,7 @@ def main():
         nxt = link(ordered[i + 1]) if i + 1 < len(ordered) else None
         path = os.path.join(OUT_DIR, "%s.html" % c["id"])
         with io.open(path, "w", encoding="utf-8") as fh:
-            fh.write(render(c, ui, members, events, kept, prev, nxt))
+            fh.write(pages.finish(render(c, ui, members, events, kept, prev, nxt)))
         n = len(photos_of(c))
         print("  prises/%s.html  %d photo%s, récit de %d mots"
               % (c["id"], n, "s" if n > 1 else "",

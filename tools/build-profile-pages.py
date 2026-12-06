@@ -714,7 +714,7 @@ def write_dir(dirname, files):
     existing = {f for f in os.listdir(out_dir) if f.endswith(".html")}
     for name, html in files.items():
         with io.open(os.path.join(out_dir, name), "w", encoding="utf-8") as fh:
-            fh.write(html)
+            fh.write(pages.finish(html))
     for stale in sorted(existing - set(files)):
         os.remove(os.path.join(out_dir, stale))
         print("  supprimée :", os.path.join(dirname, stale))

@@ -54,6 +54,13 @@ PAGES = [
                                             "data/team-members.json", "data/boats.json"]),
     ("social.html",      "0.5", "monthly", ["data/socials.json", "data/videos.json"]),
     ("privacy.html",     "0.3", "yearly",  []),
+    ("contact.html",     "0.3", "yearly",  []),
+    # Les textes de conseils : du texte écrit à la main, rien de généré.
+    ("conseils.html",            "0.6", "monthly", []),
+    ("conseil-remise-a-leau.html", "0.6", "yearly", []),
+    ("conseil-reglements.html",  "0.6", "yearly",  []),
+    ("conseil-dore.html",        "0.6", "yearly",  []),
+    ("conseil-securite.html",    "0.6", "yearly",  []),
 ]
 COMMON = ["data/i18n.json"]
 # Les fiches de tournoi sont générées : elles suivent le répertoire et le

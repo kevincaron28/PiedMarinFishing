@@ -74,7 +74,12 @@ def build():
                      ("calendar.html", "nav.calendar"), ("tournaments.html", "nav.guide"),
                      ("especes.html", "nav.species"), ("saison.html", "nav.season"),
                      ("sponsors.html", "nav.sponsors"), ("histoire.html", "nav.story"),
-                     ("sorties.html", "nav.trips"), ("social.html", "nav.social")]:
+                     ("sorties.html", "nav.trips"), ("social.html", "nav.social"),
+                     ("conseils.html", "conseils.h1"), ("contact.html", "contact.h1"),
+                     ("conseil-remise-a-leau.html", "conseil-remise-a-leau.h1"),
+                     ("conseil-reglements.html", "conseil-reglements.h1"),
+                     ("conseil-dore.html", "conseil-dore.h1"),
+                     ("conseil-securite.html", "conseil-securite.h1")]:
         rows.append(entry(url, fr[key], en.get(key, ""), "site"))
 
     # --- espèces ----------------------------------------------------------

@@ -11,6 +11,15 @@
 // que la bannière ne doit pas dépendre du chargement d'un autre fichier. La
 // langue suit l'attribut lang de <html>, que i18n.js met à jour au clic FR/EN.
 //
+// PAGES SANS ANNONCES. AdSense refuse les écrans sans contenu éditorial
+// substantiel (« contenu à faible valeur »). Une page n'affiche donc ni
+// bannière ni annonce quand elle porte :
+//   <meta name="robots" content="noindex...">   (fiche mince, 404, boutique vide)
+//   <meta name="pmf-ads" content="off">          (liste, galerie, contact, politique…)
+// Les générateurs de tools/ posent ce second marqueur sur toute fiche générée
+// de moins de AD_WORDS mots visibles (build-tournament-pages.py, finish()).
+// Le bouton « changer mon choix » de privacy.html continue de marcher.
+//
 // Les unités publicitaires ne sont PAS dans le balisage : elles viennent des
 // annonces automatiques, à activer dans AdSense.
 
@@ -68,9 +77,16 @@
   }
 
   // --- publicité --------------------------------------------------------
+  function adsAllowed() {
+    var robots = document.querySelector('meta[name="robots"]');
+    if (robots && /noindex/i.test(robots.getAttribute("content") || "")) return false;
+    var off = document.querySelector('meta[name="pmf-ads"]');
+    return !(off && /^\s*off\s*$/i.test(off.getAttribute("content") || ""));
+  }
+  var ADS_OK = adsAllowed();
   var adsLoaded = false;
   function loadAds(personalised) {
-    if (adsLoaded) return;
+    if (adsLoaded || !ADS_OK) return;
     adsLoaded = true;
     var q = (window.adsbygoogle = window.adsbygoogle || []);
     if (!personalised) q.requestNonPersonalizedAds = 1;
@@ -164,6 +180,8 @@
       paintLinks();
     }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
+    // Une page sans annonces ne demande rien : la bannière n'aurait pas d'objet.
+    if (!ADS_OK) return;
     var c = readChoice();
     if (c) loadAds(c === "granted");
     else show();
