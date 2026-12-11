@@ -1,6 +1,7 @@
 // Pied Marin Fishing — consentement aux témoins publicitaires (Google AdSense)
 //
-// Aucun script publicitaire ne se charge avant un choix. Le choix est gardé
+// Le script AdSense est dans le <head> de chaque page (tools/add-ad-head.py) et
+// ne sert que des annonces NON personnalisées avant un choix. Le choix est gardé
 // dans localStorage; sans localStorage (navigation privée…), la bannière
 // revient à chaque page, ce qui est le côté sûr de l'erreur.
 //
@@ -27,7 +28,6 @@
   "use strict";
 
   var CLIENT = "ca-pub-6948243189424271";
-  var SRC = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + CLIENT;
   var KEY = "pmf-consent";        // "granted" | "denied"
   var LANG_KEY = "pmf-lang";      // la même clé que i18n.js
 
@@ -84,20 +84,9 @@
     return !(off && /^\s*off\s*$/i.test(off.getAttribute("content") || ""));
   }
   var ADS_OK = adsAllowed();
-  var adsLoaded = false;
-  function loadAds(personalised) {
-    if (adsLoaded || !ADS_OK) return;
-    adsLoaded = true;
-    var q = (window.adsbygoogle = window.adsbygoogle || []);
-    if (!personalised) q.requestNonPersonalizedAds = 1;
-    var s = document.createElement("script");
-    s.async = true;
-    s.src = SRC;
-    s.crossOrigin = "anonymous";
-    // Un bloqueur de pub peut l'empêcher de charger; ce n'est pas une erreur.
-    s.onerror = function () {};
-    document.head.appendChild(s);
-  }
+  // Le script AdSense est déjà dans le <head> (tools/add-ad-head.py), réglé
+  // par ads-config.js : non personnalisé tant que « Accepter » n'est pas
+  // mémorisé. Changer d'avis recharge la page pour appliquer le nouveau réglage.
 
   // --- bannière ---------------------------------------------------------
   var banner = null;
@@ -115,12 +104,12 @@
   }
 
   function choose(value) {
-    var hadLoaded = adsLoaded;
+    var before = readChoice();
     writeChoice(value);
     if (banner) { banner.remove(); banner = null; }
-    // Des annonces déjà chargées ne se « déchargent » pas : on repart à neuf.
-    if (hadLoaded) { location.reload(); return; }
-    loadAds(value === "granted");
+    // Des annonces déjà demandées ne changent pas de réglage : on repart à neuf
+    // quand on passe de personnalisé à non personnalisé, ou l'inverse.
+    if ((before === "granted") !== (value === "granted")) location.reload();
   }
 
   function show() {
@@ -182,9 +171,7 @@
 
     // Une page sans annonces ne demande rien : la bannière n'aurait pas d'objet.
     if (!ADS_OK) return;
-    var c = readChoice();
-    if (c) loadAds(c === "granted");
-    else show();
+    if (!readChoice()) show();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

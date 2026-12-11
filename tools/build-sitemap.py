@@ -61,6 +61,10 @@ PAGES = [
     ("conseil-reglements.html",  "0.6", "yearly",  []),
     ("conseil-dore.html",        "0.6", "yearly",  []),
     ("conseil-securite.html",    "0.6", "yearly",  []),
+    ("conseil-brochet.html", "0.6", "yearly", []),
+    ("conseil-achigan.html", "0.6", "yearly", []),
+    ("conseil-perchaude.html", "0.6", "yearly", []),
+    ("conseil-equipement.html", "0.6", "yearly", []),
 ]
 COMMON = ["data/i18n.json"]
 # Les fiches de tournoi sont générées : elles suivent le répertoire et le

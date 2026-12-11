@@ -1,5 +1,17 @@
 # tools/
 
+## Code AdSense dans le <head>
+
+`add-ad-head.py` pose le code AdSense (et `assets/js/ads-config.js`, qui règle
+les annonces non personnalisées sans consentement et coupe les annonces sur les
+pages noindex ou `pmf-ads` off) juste avant `</head>` de chaque page. Il est
+idempotent : à relancer **après** tout générateur `build-*.py`.
+
+```
+python3 tools/add-ad-head.py
+python3 tools/add-ad-head.py --check   # code 1 si une page n'a pas le code
+```
+
 ## Trousse de commandite
 
 `build-sponsor-kit.py` lit `data/i18n.json` et `data/team-members.json`, puis

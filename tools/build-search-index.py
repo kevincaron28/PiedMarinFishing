@@ -79,6 +79,10 @@ def build():
                      ("conseil-remise-a-leau.html", "conseil-remise-a-leau.h1"),
                      ("conseil-reglements.html", "conseil-reglements.h1"),
                      ("conseil-dore.html", "conseil-dore.h1"),
+                     ("conseil-brochet.html", "conseil-brochet.h1"),
+                     ("conseil-achigan.html", "conseil-achigan.h1"),
+                     ("conseil-perchaude.html", "conseil-perchaude.h1"),
+                     ("conseil-equipement.html", "conseil-equipement.h1"),
                      ("conseil-securite.html", "conseil-securite.h1")]:
         rows.append(entry(url, fr[key], en.get(key, ""), "site"))
 
